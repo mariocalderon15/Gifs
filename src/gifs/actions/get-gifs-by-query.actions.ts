@@ -3,24 +3,35 @@ import type { Gif } from '../interfaces/klipy.interface';
 import { klipyApi } from '../api/klipy.api';
 
 
-export const getGifsByQuery = async(query: string): Promise<Gif[]>  =>{
+export const getGifsByQuery = async (query: string): Promise<Gif[]> => {
 
-    const response = await  klipyApi<KlipyResponse>('/search?', {
-        params: {
-            q:query,
-            limit:10,
-        }
-    });
+    if (query.trim().length === 0) {
+        return [];
+    }
 
-    console.log(response.data);
+    try {
+        const response = await klipyApi<KlipyResponse>('/search?', {
+            params: {
+                q: query,
+                limit: 10,
+            }
+        });
 
-    return response.data.results.map( (gif) => ({
-        id: gif.id,
-        title: gif.title,
-        url: gif.url,
-        width: Number(gif.media_formats.gif.dims[0]),
-        height: Number(gif.media_formats.gif.dims[1]),
-    }))
+        //console.log(response);
+
+        return response.data.results.map((gif) => ({
+            id: gif.id,
+            title: gif.title,
+            url: gif.url,
+            width: Number(gif.media_formats.gif.dims[0]),
+            height: Number(gif.media_formats.gif.dims[1]),
+        }))
+
+    } catch (error) {
+        console.error(error);
+        return [];
+    }
+
 }
 
 //https://api.klipy.com/v2/search?q=cat&key=B7NNfFVyQci6HQGfPx1byxiryT6DkHBKxor0zJtZSDyriWro9VMbulH9GGUWaAn0

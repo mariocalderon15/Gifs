@@ -11,9 +11,10 @@ export const SearchBar = ({ placeholder = 'Buscar', onQuery }: Props) => {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
+
     const timeoutId = setTimeout(() => {
       onQuery(query);
-    }, 700)
+    }, 800)
 
 
     return () => {
